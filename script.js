@@ -13,14 +13,14 @@ let rightsChart,
 // Initialize the application
 document.addEventListener("DOMContentLoaded", function () {
   // Navigation
-  document.querySelectorAll(".sidebar .nav-link").forEach((link) => {
+  document.querySelectorAll(".nav-link").forEach((link) => {
     link.addEventListener("click", function (e) {
       e.preventDefault();
       const section = this.getAttribute("data-section");
 
       // Update active nav link
       document
-        .querySelectorAll(".sidebar .nav-link")
+        .querySelectorAll(".nav-link")
         .forEach((l) => l.classList.remove("active"));
       this.classList.add("active");
 
@@ -42,6 +42,15 @@ document.addEventListener("DOMContentLoaded", function () {
       } else if (section === "reports") {
         loadReportsFilters();
         generateReport();
+      }
+
+      // Close mobile menu if open
+      const navbarCollapse = document.getElementById("navbarNav");
+      if (navbarCollapse.classList.contains("show")) {
+        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+          toggle: false,
+        });
+        bsCollapse.hide();
       }
     });
   });
@@ -167,33 +176,77 @@ document.addEventListener("DOMContentLoaded", function () {
   loadHistory();
 });
 
+// navbar scroll effect with mobile opacity fix
+window.addEventListener("scroll", function () {
+  const navbar = document.querySelector(".top-navbar");
+  
+  // Check if it's a mobile device
+  const isMobile = window.innerWidth <= 768;
+  
+  if (window.scrollY > 50) {
+    navbar.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.2)";
+    // On mobile, always use solid background; on desktop, use gradient
+    if (isMobile) {
+      navbar.style.background = "#ffffff"; // Solid white background
+    } else {
+      navbar.style.background = "var(--gradient-dark)";
+    }
+  } else {
+    navbar.style.boxShadow = "var(--shadow-heavy)";
+    // On mobile, always use solid background; on desktop, use gradient
+    if (isMobile) {
+      navbar.style.background = "#ffffff"; // Solid white background
+    } else {
+      navbar.style.background = "var(--gradient-dark)";
+    }
+  }
+});
+
+// Also handle window resize to update mobile state
+window.addEventListener("resize", function() {
+  const navbar = document.querySelector(".top-navbar");
+  const isMobile = window.innerWidth <= 768;
+  
+  // Apply appropriate background based on current screen size
+  if (isMobile) {
+    navbar.style.background = "#ffffff";
+  } else {
+    // Apply current scroll state background
+    if (window.scrollY > 50) {
+      navbar.style.background = "var(--gradient-dark)";
+    } else {
+      navbar.style.background = "var(--gradient-dark)";
+    }
+  }
+});
+
 // API Functions
 async function apiCall(url, options = {}) {
-    try {
-        const response = await fetch(url, {
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            },
-            ...options
-        });
-        
-        const data = await response.json();
-        
-        if (!response.ok) {
-            // Handle date validation errors specifically
-            if (response.status === 400 && data.message) {
-                throw new Error(data.message);
-            }
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        return data;
-    } catch (error) {
-        console.error('API call failed:', error);
-        showAlert('Error: ' + error.message, 'danger');
-        throw error;
+  try {
+    const response = await fetch(url, {
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+      ...options,
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      // Handle date validation errors specifically
+      if (response.status === 400 && data.message) {
+        throw new Error(data.message);
+      }
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
+
+    return data;
+  } catch (error) {
+    console.error("API call failed:", error);
+    showAlert("Error: " + error.message, "danger");
+    throw error;
+  }
 }
 
 function showAlert(message, type) {

@@ -12,263 +12,265 @@
 </head>
 
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <!-- Sidebar -->
-            <div class="col-md-3 col-lg-2 sidebar">
-                <div class="d-flex flex-column p-3">
-                    <h4 class="text-center mb-4">Farm Rights Management</h4>
-                    <ul class="nav nav-pills flex-column mb-auto">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link active" data-section="dashboard">
-                                <i class="fas fa-tachometer-alt"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-section="farms">
-                                <i class="fas fa-tractor"></i> Farms
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-section="rights">
-                                <i class="fas fa-file-contract"></i> Rights
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-section="history">
-                                <i class="fas fa-history"></i> Rights History
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" data-section="reports">
-                                <i class="fas fa-chart-bar"></i> Reports
-                            </a>
-                        </li>
-                    </ul>
+      <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor"></i> Farm Rights Management
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="farms">
+                            <i class="fas fa-tractor"></i> Farms
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="rights">
+                            <i class="fas fa-file-contract"></i> Rights
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="history">
+                            <i class="fas fa-history"></i> Rights History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="reports">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="content-section">
+            <h2 class="page-title">Dashboard</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="value" id="total-farms">0</div>
+                        <div class="label">Total Farms</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="value" id="total-rights">0</div>
+                        <div class="label">Active Rights</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="value" id="milk-quota">0</div>
+                        <div class="label">Total Milk Quota (L)</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card">
+                        <div class="value" id="planting-rights">0</div>
+                        <div class="label">Planting Rights (ha)</div>
+                    </div>
                 </div>
             </div>
-
-            <!-- Main Content -->
-            <div class="col-md-9 col-lg-10 main-content">
-                <!-- Dashboard Section -->
-                <div id="dashboard-section" class="content-section">
-                    <h2 class="page-title">Dashboard</h2>
-
-                    <div class="row mb-4">
-                        <div class="col-md-3">
-                            <div class="card stat-card">
-                                <div class="value" id="total-farms">0</div>
-                                <div class="label">Total Farms</div>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card stat-card">
-                                <div class="value" id="total-rights">0</div>
-                                <div class="label">Active Rights</div>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card stat-card">
-                                <div class="value" id="milk-quota">0</div>
-                                <div class="label">Total Milk Quota (L)</div>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card stat-card">
-                                <div class="value" id="planting-rights">0</div>
-                                <div class="label">Planting Rights (ha)</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="card">
-                                <div class="card-header">Rights Distribution by Type</div>
-                                <div class="card-body">
-                                    <div class="chart-container">
-                                        <canvas id="rightsChart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card">
-                                <div class="card-header">Rights by Commune</div>
-                                <div class="card-body">
-                                    <div class="chart-container">
-                                        <canvas id="communeChart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Farms Section -->
-                <div id="farms-section" class="content-section d-none">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h2 class="page-title">Farms Management</h2>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#farmModal"
-                            data-action="add">
-                            <i class="fas fa-plus"></i> Add New Farm
-                        </button>
-                    </div>
-
+            
+            <div class="row">
+                <div class="col-md-6">
                     <div class="card">
-                        <div class="card-header">Farms List</div>
+                        <div class="card-header">Rights Distribution by Type</div>
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>ID</th>
-                                            <th>Farm Name</th>
-                                            <th>Commune</th>
-                                            <th>SAU (ha)</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="farms-table-body">
-                                        <!-- Farms data will be loaded here -->
-                                    </tbody>
-                                </table>
+                            <div class="chart-container">
+                                <canvas id="rightsChart"></canvas>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Rights Section -->
-                <div id="rights-section" class="content-section d-none">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h2 class="page-title">Rights Management</h2>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#rightModal"
-                            data-action="add">
-                            <i class="fas fa-plus"></i> Add New Right
-                        </button>
-                    </div>
-
+                <div class="col-md-6">
                     <div class="card">
-                        <div class="card-header">Rights List</div>
+                        <div class="card-header">Rights by Commune</div>
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>ID</th>
-                                            <th>Type</th>
-                                            <th>Unit</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="rights-table-body">
-                                        <!-- Rights data will be loaded here -->
-                                    </tbody>
-                                </table>
+                            <div class="chart-container">
+                                <canvas id="communeChart"></canvas>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- History Section -->
-                <div id="history-section" class="content-section d-none">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h2 class="page-title">Rights History</h2>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#historyModal"
-                            data-action="add">
-                            <i class="fas fa-plus"></i> Add New History Record
-                        </button>
+        <!-- Farms Section -->
+        <div id="farms-section" class="content-section d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="page-title">Farms Management</h2>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#farmModal" data-action="add">
+                    <i class="fas fa-plus"></i> Add New Farm
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Farms List</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Farm Name</th>
+                                    <th>Commune</th>
+                                    <th>SAU (ha)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="farms-table-body">
+                                <!-- Farms data will be loaded here -->
+                            </tbody>
+                        </table>
                     </div>
+                </div>
+            </div>
+        </div>
 
+        <!-- Rights Section -->
+        <div id="rights-section" class="content-section d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="page-title">Rights Management</h2>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#rightModal" data-action="add">
+                    <i class="fas fa-plus"></i> Add New Right
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Rights List</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Type</th>
+                                    <th>Unit</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rights-table-body">
+                                <!-- Rights data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div id="history-section" class="content-section d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="page-title">Rights History</h2>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#historyModal" data-action="add">
+                    <i class="fas fa-plus"></i> Add New History Record
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Rights History</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Farm</th>
+                                    <th>Right Type</th>
+                                    <th>Value</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- History data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports-section" class="content-section d-none">
+            <h2 class="page-title">Reports & Analytics</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-4">
                     <div class="card">
-                        <div class="card-header">Rights History</div>
+                        <div class="card-header">Filter Reports</div>
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>ID</th>
-                                            <th>Farm</th>
-                                            <th>Right Type</th>
-                                            <th>Value</th>
-                                            <th>Start Date</th>
-                                            <th>End Date</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="history-table-body">
-                                        <!-- History data will be loaded here -->
-                                    </tbody>
-                                </table>
+                            <div class="mb-3">
+                                <label class="form-label">Select Farm</label>
+                                <select class="form-select" id="report-farm-select">
+                                    <option value="all">All Farms</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Select Right Type</label>
+                                <select class="form-select" id="report-right-select">
+                                    <option value="all">All Rights</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Date Range</label>
+                                <div class="input-group">
+                                    <input type="date" class="form-control" id="report-start-date">
+                                    <span class="input-group-text">to</span>
+                                    <input type="date" class="form-control" id="report-end-date">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-100" id="generate-report">Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">Rights Evolution Over Time</div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="timeChart"></canvas>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Reports Section -->
-                <div id="reports-section" class="content-section d-none">
-                    <h2 class="page-title">Reports & Analytics</h2>
-
-                    <div class="row mb-4">
-                        <div class="col-md-4">
-                            <div class="card">
-                                <div class="card-header">Filter Reports</div>
-                                <div class="card-body">
-                                    <div class="mb-3">
-                                        <label class="form-label">Select Farm</label>
-                                        <select class="form-select" id="report-farm-select">
-                                            <option value="all">All Farms</option>
-                                        </select>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Select Right Type</label>
-                                        <select class="form-select" id="report-right-select">
-                                            <option value="all">All Rights</option>
-                                        </select>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Date Range</label>
-                                        <div class="input-group">
-                                            <input type="date" class="form-control" id="report-start-date">
-                                            <span class="input-group-text">to</span>
-                                            <input type="date" class="form-control" id="report-end-date">
-                                        </div>
-                                    </div>
-                                    <button class="btn btn-primary w-100" id="generate-report">Generate Report</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-8">
-                            <div class="card">
-                                <div class="card-header">Rights Evolution Over Time</div>
-                                <div class="card-body">
-                                    <div class="chart-container">
-                                        <canvas id="timeChart"></canvas>
-                                    </div>
-                                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">Top Farms by Rights Value</div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="topFarmsChart"></canvas>
                             </div>
                         </div>
                     </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="card">
-                                <div class="card-header">Top Farms by Rights Value</div>
-                                <div class="card-body">
-                                    <div class="chart-container">
-                                        <canvas id="topFarmsChart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="card">
-                                <div class="card-header">Rights Distribution by Commune</div>
-                                <div class="card-body">
-                                    <div class="chart-container">
-                                        <canvas id="communeDistributionChart"></canvas>
-                                    </div>
-                                </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">Rights Distribution by Commune</div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="communeDistributionChart"></canvas>
                             </div>
                         </div>
                     </div>
